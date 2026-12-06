@@ -14,9 +14,9 @@ class ProjectImageInline(admin.TabularInline):
 class ProjectAdmin(admin.ModelAdmin):
     """Admin configuration for Project model."""
     
-    list_display = ['title', 'status', 'is_featured', 'thumbnail_preview', 'order', 'created_at']
-    list_filter = ['status', 'is_featured', 'created_at']
-    list_editable = ['is_featured', 'order']
+    list_display = ['title', 'status', 'is_featured', 'is_visible', 'thumbnail_preview', 'order', 'created_at']
+    list_filter = ['status', 'is_featured', 'is_visible', 'created_at']
+    list_editable = ['is_featured', 'is_visible', 'order']
     search_fields = ['title', 'description', 'tech_stack']
     prepopulated_fields = {'slug': ('title',)}
     readonly_fields = ['created_at', 'updated_at', 'thumbnail_preview_large']

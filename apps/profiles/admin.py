@@ -6,8 +6,9 @@ from .models import Profile
 class ProfileAdmin(admin.ModelAdmin):
     """Admin configuration for Profile model."""
     
-    list_display = ['full_name', 'title', 'email', 'updated_at']
+    list_display = ['full_name', 'title', 'email', 'active_role', 'updated_at']
     readonly_fields = ['created_at', 'updated_at']
+    autocomplete_fields = ['active_role']
     
     fieldsets = (
         ('Personal Information', {
@@ -21,6 +22,10 @@ class ProfileAdmin(admin.ModelAdmin):
         }),
         ('Social Links', {
             'fields': ('github_url', 'linkedin_url', 'twitter_url', 'website_url')
+        }),
+        ('Role Configuration', {
+            'fields': ('active_role',),
+            'description': 'Select the default role to display on the portfolio'
         }),
         ('Timestamps', {
             'fields': ('created_at', 'updated_at'),

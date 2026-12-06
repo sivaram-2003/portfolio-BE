@@ -18,7 +18,7 @@ class SkillCategoryAdmin(admin.ModelAdmin):
 class SkillAdmin(admin.ModelAdmin):
     """Admin configuration for Skill model."""
     
-    list_display = ['name', 'category', 'proficiency', 'icon', 'order']
-    list_filter = ['category', 'proficiency']
-    list_editable = ['proficiency', 'order']
+    list_display = ['name', 'category', 'proficiency', 'is_visible', 'icon', 'order']
+    list_filter = ['category', 'proficiency', 'is_visible']
+    list_editable = ['proficiency', 'is_visible', 'order']
     search_fields = ['name']

@@ -9,7 +9,7 @@ class ExperienceListView(generics.ListAPIView):
     """List all work experiences."""
     
     serializer_class = ExperienceSerializer
-    queryset = Experience.objects.all()
+    queryset = Experience.objects.filter(is_visible=True)
 
 
 class EducationListView(generics.ListAPIView):
@@ -23,7 +23,7 @@ class TimelineView(APIView):
     """Get combined experience and education timeline."""
     
     def get(self, request):
-        experiences = ExperienceSerializer(Experience.objects.all(), many=True).data
+        experiences = ExperienceSerializer(Experience.objects.filter(is_visible=True), many=True).data
         education = EducationSerializer(Education.objects.all(), many=True).data
         
         return Response({

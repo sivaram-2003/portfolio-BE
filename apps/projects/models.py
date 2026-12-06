@@ -31,6 +31,7 @@ class Project(models.Model):
     # Meta
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='completed')
     is_featured = models.BooleanField(default=False, help_text="Show on homepage")
+    is_visible = models.BooleanField(default=True, help_text="Global visibility - hide from all views")
     order = models.IntegerField(default=0, help_text="Display order (lower = first)")
     
     created_at = models.DateTimeField(auto_now_add=True)

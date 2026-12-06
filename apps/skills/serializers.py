@@ -15,8 +15,13 @@ class SkillSerializer(serializers.ModelSerializer):
 class SkillCategorySerializer(serializers.ModelSerializer):
     """Serializer for SkillCategory with nested skills."""
     
-    skills = SkillSerializer(many=True, read_only=True)
+    skills = serializers.SerializerMethodField()
     
     class Meta:
         model = SkillCategory
         fields = ['id', 'name', 'order', 'skills']
+    
+    def get_skills(self, obj):
+        """Return only visible skills."""
+        visible_skills = obj.skills.filter(is_visible=True)
+        return SkillSerializer(visible_skills, many=True).data

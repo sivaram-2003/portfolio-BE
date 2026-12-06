@@ -18,6 +18,7 @@ urlpatterns = [
     path('api/skills/', include('apps.skills.urls')),
     path('api/experience/', include('apps.experience.urls')),
     path('api/contact/', include('apps.contact.urls')),
+    path('api/roles/', include('apps.roles.urls')),
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

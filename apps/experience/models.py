@@ -16,6 +16,7 @@ class Experience(models.Model):
         blank=True,
         help_text="Comma-separated list of technologies used"
     )
+    is_visible = models.BooleanField(default=True, help_text="Global visibility - hide from all views")
     order = models.IntegerField(default=0)
     
     class Meta:

@@ -9,7 +9,7 @@ class ProjectListView(generics.ListAPIView):
     serializer_class = ProjectListSerializer
     
     def get_queryset(self):
-        queryset = Project.objects.all()
+        queryset = Project.objects.filter(is_visible=True)
         
         # Filter by featured
         featured = self.request.query_params.get('featured')
@@ -29,4 +29,4 @@ class ProjectDetailView(generics.RetrieveAPIView):
     
     serializer_class = ProjectDetailSerializer
     lookup_field = 'slug'
-    queryset = Project.objects.all()
+    queryset = Project.objects.filter(is_visible=True)

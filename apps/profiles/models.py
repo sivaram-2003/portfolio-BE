@@ -23,6 +23,16 @@ class Profile(models.Model):
     twitter_url = models.URLField(blank=True)
     website_url = models.URLField(blank=True)
     
+    # Active role (for default display)
+    active_role = models.ForeignKey(
+        'roles.Role',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='active_profiles',
+        help_text="Default role to display when visiting the portfolio"
+    )
+    
     # Meta
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

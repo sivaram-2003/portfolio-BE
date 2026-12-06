@@ -6,9 +6,9 @@ from .models import Experience, Education
 class ExperienceAdmin(admin.ModelAdmin):
     """Admin configuration for Experience model."""
     
-    list_display = ['role', 'company', 'start_date', 'end_date', 'is_current', 'order']
-    list_filter = ['is_current']
-    list_editable = ['order']
+    list_display = ['role', 'company', 'start_date', 'end_date', 'is_current', 'is_visible', 'order']
+    list_filter = ['is_current', 'is_visible']
+    list_editable = ['is_visible', 'order']
     search_fields = ['company', 'role']
     
     fieldsets = (
